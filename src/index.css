@@ -51,45 +51,112 @@ body {
   }
 }
 
-.grid-overlay {
+/* ---------- Fondo animado ---------- */
+
+/* Registradas para poder animarlas: el spotlight sigue al cursor con suavidad */
+@property --mx {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 50vw;
+}
+@property --my {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 30vh;
+}
+
+.bg-fx {
+  transition: --mx 0.6s cubic-bezier(0.22, 1, 0.36, 1), --my 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.grid-overlay,
+.grid-spotlight {
   position: absolute;
   inset: 0;
+  background-size: 48px 48px;
+  animation: gridDrift 40s linear infinite;
+}
+
+.grid-overlay {
   background-image:
     linear-gradient(rgba(242, 166, 90, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(242, 166, 90, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
   opacity: 0.4;
   mix-blend-mode: screen;
 }
 
+/* La misma grilla, más brillante, visible solo alrededor del cursor */
+.grid-spotlight {
+  background-image:
+    linear-gradient(rgba(91, 195, 182, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 195, 182, 0.22) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000 0%, transparent 100%);
+  mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000 0%, transparent 100%);
+}
+
+.cursor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(242, 166, 90, 0.09), transparent 70%);
+}
+
 .orb {
   position: absolute;
-  width: 420px;
-  height: 420px;
+  width: 560px;
+  height: 560px;
   border-radius: 50%;
-  filter: blur(140px);
-  opacity: 0.5;
-  animation: orbFloat 18s ease-in-out infinite;
+  filter: blur(110px);
+  opacity: 0.85;
+  will-change: transform;
 }
 
 .orb-1 {
-  top: -160px;
-  left: -120px;
-  background: radial-gradient(circle, rgba(242, 166, 90, 0.22) 0%, transparent 70%);
+  top: -200px;
+  left: -160px;
+  background: radial-gradient(circle, rgba(242, 166, 90, 0.3) 0%, transparent 70%);
+  animation: orbDriftA 26s ease-in-out infinite;
 }
 
 .orb-2 {
-  top: 20%;
-  right: -200px;
-  background: radial-gradient(circle, rgba(91, 195, 182, 0.18) 0%, transparent 72%);
-  animation-delay: -6s;
+  top: 15%;
+  right: -240px;
+  background: radial-gradient(circle, rgba(91, 195, 182, 0.26) 0%, transparent 72%);
+  animation: orbDriftB 32s ease-in-out infinite;
 }
 
 .orb-3 {
-  bottom: -220px;
-  left: 25%;
-  background: radial-gradient(circle, rgba(242, 166, 90, 0.16) 0%, transparent 74%);
-  animation-delay: -10s;
+  bottom: -260px;
+  left: 20%;
+  background: radial-gradient(circle, rgba(242, 166, 90, 0.22) 0%, transparent 74%);
+  animation: orbDriftA 38s ease-in-out infinite reverse;
+}
+
+.orb-4 {
+  top: 45%;
+  left: -220px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(91, 195, 182, 0.2) 0%, transparent 72%);
+  animation: orbDriftB 30s ease-in-out infinite reverse;
+}
+
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25%      { transform: translate3d(18vw, 8vh, 0) scale(1.15); }
+  50%      { transform: translate3d(8vw, 22vh, 0) scale(0.9); }
+  75%      { transform: translate3d(-6vw, 10vh, 0) scale(1.08); }
+}
+
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  30%      { transform: translate3d(-16vw, 12vh, 0) scale(1.12); }
+  60%      { transform: translate3d(-4vw, -10vh, 0) scale(0.92); }
+  80%      { transform: translate3d(-12vw, 4vh, 0) scale(1.05); }
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 48px 48px; }
 }
 
 .noise-overlay {
@@ -100,18 +167,6 @@ body {
   mix-blend-mode: soft-light;
 }
 
-@keyframes orbFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(40px, -30px, 0) scale(1.05);
-  }
-  66% {
-    transform: translate3d(-30px, 20px, 0) scale(0.98);
-  }
-}
 
 @keyframes fadeUp {
   from {
@@ -147,4 +202,75 @@ body {
   background: linear-gradient(90deg, transparent 0%, rgba(245, 243, 238, 0.08) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: shimmer 2.8s linear infinite;
+}
+/* ---------- Modal ---------- */
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 0.9;  transform: translateX(-50%) scale(1.15); }
+}
+
+.modal-backdrop {
+  animation: backdropIn 0.3s ease-out;
+}
+
+.modal-panel {
+  animation: modalIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brillo de color detrás del título */
+.modal-glow {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  width: 120%;
+  height: 280px;
+  background:
+    radial-gradient(closest-side at 35% 50%, rgba(242, 166, 90, 0.28), transparent),
+    radial-gradient(closest-side at 70% 55%, rgba(91, 195, 182, 0.24), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: glowPulse 7s ease-in-out infinite;
+}
+
+/* El contenido de cada modal entra escalonado */
+.modal-content > * > * {
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+.modal-content > * > :nth-child(1) { animation-delay: 0.12s; }
+.modal-content > * > :nth-child(2) { animation-delay: 0.2s; }
+.modal-content > * > :nth-child(3) { animation-delay: 0.28s; }
+.modal-content > * > :nth-child(4) { animation-delay: 0.36s; }
+
+/* Chips de tecnologías dentro del modal */
+.modal-content span.rounded-full {
+  transition: transform 0.2s, background-color 0.2s;
+}
+.modal-content span.rounded-full:hover {
+  transform: translateY(-2px);
+  background-color: rgba(91, 195, 182, 0.28);
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .grid-overlay,
+  .grid-spotlight,
+  .modal-glow {
+    animation: none;
+  }
+  .bg-fx {
+    transition: none;
+  }
 }

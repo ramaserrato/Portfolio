@@ -32,7 +32,7 @@ export default function Portfolio() {
           <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-mono-custom text-(--color-text-terciary) backdrop-blur-sm">Fullstack</span>
           <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-mono-custom text-(--color-text-terciary) backdrop-blur-sm">React • Svelte</span>
           <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-mono-custom text-(--color-text-terciary) backdrop-blur-sm">FastAPI • Python</span>
-          <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-mono-custom text-(--color-text-terciary) backdrop-blur-sm">IA aplicada</span>
+          <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-mono-custom text-(--color-text-terciary) backdrop-blur-sm">{t("hero.iaAplicada")}</span>
         </div>
       </section>
 

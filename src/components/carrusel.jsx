@@ -35,9 +35,21 @@ export default function Carrusel({ imagenes }) {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <div className="relative w-full group">
+        {/* Escenario de proporción fija: no cambia de tamaño entre imágenes */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-black/40 group">
+          {/* Fondo: la misma imagen desenfocada, rellena el espacio sobrante */}
+          {!esVideo && (
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 transition-opacity duration-300"
+              style={{ opacity: animando ? 0 : 0.35 }}
+            />
+          )}
+
           <div
-            className="transition-all duration-300"
+            className="absolute inset-0 transition-all duration-300"
             style={{
               opacity: animando ? 0 : 1,
               transform: animando
@@ -53,14 +65,14 @@ export default function Carrusel({ imagenes }) {
                 muted
                 playsInline
                 onEnded={siguiente}
-                className="w-full object-contain rounded-xl border border-white/10"
+                className="w-full h-full object-contain"
               />
             ) : (
               <img
                 src={src}
                 alt={epigrafe}
                 onClick={() => setAmpliada(true)}
-                className="w-full object-contain object-center cursor-pointer rounded-xl border border-white/10"
+                className="w-full h-full object-contain cursor-zoom-in"
               />
             )}
           </div>
@@ -98,7 +110,7 @@ export default function Carrusel({ imagenes }) {
 
         {/* Epígrafe */}
         <p
-          className="text-s text-(--color-text-secondary) text-center italic transition-all duration-300 whitespace-pre-line"
+          className="text-sm leading-5 text-(--color-text-secondary) text-center italic transition-all duration-300 whitespace-pre-line"
           style={{ opacity: animando ? 0 : 1 }}
         >
           {epigrafe}

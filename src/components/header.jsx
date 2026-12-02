@@ -10,7 +10,8 @@ const TABS = [
 
 export default function Header() {
   const { t, i18n } = useTranslation();
-  const esEspanol = i18n.language === "es";
+  // resolvedLanguage es "es"/"en" aunque el navegador reporte "es-AR", "en-US", etc.
+  const esEspanol = i18n.resolvedLanguage === "es";
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   const toggleIdioma = () => i18n.changeLanguage(esEspanol ? "en" : "es");

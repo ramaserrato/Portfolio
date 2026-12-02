@@ -1,21 +1,44 @@
+import { useRef } from "react";
 import { ExternalLink } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { GithubIcon } from "./icons";
 
 export default function ProyectoCard({ proyecto }) {
-  return (
-    <div className="relative bg-(--color-bg-card)/80 backdrop-blur-sm rounded-2xl border border-white/10 flex flex-col overflow-hidden group hover:border-(--color-accent)/70 hover:shadow-[0_40px_120px_-80px_rgba(242,166,90,0.9)] transition-all duration-500">
+  const { t } = useTranslation();
+  const wrapperRef = useRef(null);
 
-      {/* Imagen — oculta por defecto, aparece con altura en hover */}
+  // Guarda la posición del cursor (relativa a la card) en variables CSS,
+  // sin re-renderizar el componente en cada movimiento.
+  const seguirCursor = (e) => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--y", `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <div
+      ref={wrapperRef}
+      onMouseEnter={seguirCursor}
+      onMouseMove={seguirCursor}
+      className="relative group hover:z-20"
+    >
+      {/* Imagen flotante: aparece arriba del cursor, fuera de la card */}
       {proyecto.imagen && (
-        <div className="h-0 group-hover:h-52 transition-all duration-700 overflow-hidden shrink-0 relative">
+        <div
+          style={{ left: "var(--x)", top: "var(--y)" }}
+          className="pointer-events-none absolute z-20 w-72 aspect-video -translate-x-1/2 -translate-y-[calc(100%+16px)] rounded-xl overflow-hidden border border-white/10 shadow-2xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-[opacity,scale] duration-300"
+        >
           <img
             src={proyecto.imagen}
             alt={proyecto.titulo}
-            className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-(--color-bg-card) to-transparent" />
         </div>
       )}
+
+    <div className="relative bg-(--color-bg-card)/80 backdrop-blur-sm rounded-2xl border border-white/10 flex flex-col overflow-hidden hover:border-(--color-accent)/70 hover:shadow-[0_40px_120px_-80px_rgba(242,166,90,0.9)] transition-all duration-500">
 
       {/* Contenido */}
       <div className="p-6 flex flex-col gap-4">
@@ -47,7 +70,7 @@ export default function ProyectoCard({ proyecto }) {
               className="flex items-center gap-1.5 text-sm font-medium text-(--color-text-secondary) hover:text-(--color-text) transition-colors"
             >
               <GithubIcon size={16} />
-              Repositorio
+              {t("modal.repositorio")}
             </a>
           )}
           {proyecto.demo && (
@@ -64,6 +87,7 @@ export default function ProyectoCard({ proyecto }) {
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

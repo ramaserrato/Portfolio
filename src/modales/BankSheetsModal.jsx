@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Carrusel from "../components/carrusel";
+import Texto from "../components/Texto";
 
 export default function BankSheetsModal() {
   const { t } = useTranslation();
@@ -29,16 +30,9 @@ export default function BankSheetsModal() {
       </div>
 
       <p className="text-(--color-text-secondary) leading-relaxed text-sm text-justify">
-        <span className="text-(--color-accent-secondary)">BankSheets</span>{" "}{t("banksheets.intro")}{" "}
-        <span className="text-(--color-accent-secondary)">{t("banksheets.materia")}</span>{", "}
-        {t("banksheets.intro2")}{" "}
-        <span className="text-(--color-accent-secondary)">{t("banksheets.redituable")}</span>{" "}
-        {t("banksheets.intro3")}<br /><br />
-        {t("banksheets.parrafo2")}{" "}
-        <span className="text-(--color-accent-secondary)">{t("banksheets.pdfs")}</span>{". "}
-        {t("banksheets.parrafo2b")}{" "}
-        <span className="text-(--color-accent-secondary)">BankSheets</span>{", "}
-        {t("banksheets.parrafo2c")}
+        <Texto k="banksheets.origen" />
+        <br /><br />
+        <Texto k="banksheets.problema" />
 
         {!expandido && (
           <>
@@ -56,23 +50,12 @@ export default function BankSheetsModal() {
         {expandido && (
           <>
             <br /><br />
-            {t("banksheets.esta")}{" "}
-            <span className="text-(--color-accent-secondary)">{t("banksheets.motor")}</span>{" "}
-            {t("banksheets.parrafo3")}{" "}
-            <span className="text-(--color-accent-secondary)">pandas</span>{" "}{t("banksheets.parrafo3b") === "y" ? "y" : "and"}{" "}
-            <span className="text-(--color-accent-secondary)">pdfplumber</span>{", "}
-            {t("banksheets.parrafo3b")}
-            <br />1.{" "}<span className="text-(--color-accent-secondary)">{t("banksheets.tarea1titulo")}</span>{": "}{t("banksheets.tarea1desc")}
-            <br />2.{" "}<span className="text-(--color-accent-secondary)">{t("banksheets.tarea2titulo")}</span>{": "}{t("banksheets.tarea2desc")}
-            <br />3.{" "}<span className="text-(--color-accent-secondary)">{t("banksheets.tarea3titulo")}</span>{": "}{t("banksheets.tarea3desc")}
+            <Texto k="banksheets.motor" />
+            <br /><Texto k="banksheets.tarea1" />
+            <br /><Texto k="banksheets.tarea2" />
+            <br /><Texto k="banksheets.tarea3" />
             <br /><br />
-            {t("banksheets.parrafo4")}{" "}
-            <span className="text-(--color-accent-secondary)">React + TypeScript</span>{" "}
-            {t("banksheets.parrafo4b")}{" "}
-            <span className="text-(--color-accent-secondary)">PostgreSQL</span>{" "}{t("banksheets.parrafo3b") === "y" ? "y" : "and"}{" "}
-            <span className="text-(--color-accent-secondary)">Redis</span>{", "}
-            {t("banksheets.parrafo4c")}{" "}
-            <span className="text-(--color-accent-secondary)">Stripe</span>{"."}
+            <Texto k="banksheets.stack" />
           </>
         )}
       </p>

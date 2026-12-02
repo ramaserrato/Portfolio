@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import Texto from "./components/Texto";
 
 export function SobreMi() {
   const { t } = useTranslation();
@@ -14,19 +15,18 @@ export function SobreMi() {
           <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-(--color-accent)/40 via-transparent to-(--color-accent-secondary)/40 blur-xl" />
           <img
             src="./fotoSerrato.jpeg"
-            alt="Foto"
+            alt={t("sobreMi.fotoAlt")}
             className="relative w-64 h-80 sm:w-50 sm:h-70 rounded-3xl object-cover border border-white/10 shadow-[0_60px_120px_-80px_rgba(91,195,182,0.8)]"
           />
         </div>
         <p className="text-(--color-text-secondary) leading-relaxed text-left sm:text-justify ">
-          {t("sobreMi.texto1")}{" "}
-          <span className="text-(--color-text)">{t("sobreMi.carrera")}</span>
-          {" "}{t("sobreMi.universidad")}<br /><br />
-          {t("sobreMi.texto2")}{" "}
-          <span className="text-(--color-accent-secondary)">{t("sobreMi.rol")}</span>{". "}
-          {t("sobreMi.texto3")}<br />
-          {t("sobreMi.texto4")}<br />
-          {t("sobreMi.texto5")}
+          <Texto k="sobreMi.intro" />
+          <br /><br />
+          <Texto k="sobreMi.perfil" />
+          <br />
+          {t("sobreMi.experiencia")}
+          <br />
+          {t("sobreMi.conocimientos")}
         </p>
       </div>
     </section>

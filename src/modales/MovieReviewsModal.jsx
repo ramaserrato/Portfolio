@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Carrusel from "../components/carrusel";
+import Texto from "../components/Texto";
 
 export default function MovieReviewsModal() {
   const { t } = useTranslation();
@@ -29,15 +30,7 @@ export default function MovieReviewsModal() {
       </div>
 
       <p className="text-(--color-text-secondary) leading-relaxed text-sm text-justify">
-        {t("moviereviews.intro")}{" "}
-        <span className="text-(--color-accent-secondary)">{t("moviereviews.materia")}</span>,{" "}
-        {t("moviereviews.intro2")}{" "}
-        <span className="text-(--color-accent-secondary)">{t("moviereviews.sql")}</span>{" "}
-        {t("moviereviews.intro3")}{" "}
-        <span className="text-(--color-accent-secondary)">{t("moviereviews.ml")}</span>{" "}
-        {t("moviereviews.intro4")}{" "}
-        <span className="text-green-400">{t("moviereviews.positivas")}</span>{" "}o{" "}
-        <span className="text-red-400">{t("moviereviews.negativas")}</span>{"."}
+        <Texto k="moviereviews.origen" />
 
         {!expandido && (
           <>
@@ -55,19 +48,11 @@ export default function MovieReviewsModal() {
         {expandido && (
           <>
             <br /><br />
-            {t("moviereviews.parrafo2")}{" "}
-            <span className="text-(--color-accent-secondary)">Python</span>{" "}
-            {t("moviereviews.parrafo2b")}
+            <Texto k="moviereviews.motor" />
             <br /><br />
-            {t("moviereviews.parrafo3")}{" "}
-            <span className="text-(--color-accent-secondary)">FastAPI</span>{" "}
-            {t("moviereviews.parrafo3b")}{" "}
-            <span className="text-(--color-accent-secondary)">Svelte</span>{" "}
-            {t("moviereviews.parrafo3c")}
+            <Texto k="moviereviews.arquitectura" />
             <br /><br />
-            {t("moviereviews.parrafo4")}{" "}
-            <span className="text-(--color-accent-secondary)">{t("moviereviews.sinDeploy")}</span>{" "}
-            {t("moviereviews.parrafo4b")}
+            <Texto k="moviereviews.pendientes" />
           </>
         )}
       </p>
